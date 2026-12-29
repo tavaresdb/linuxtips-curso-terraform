@@ -18,7 +18,7 @@ terraform apply ["plan-name"]
 > Acesse [esse](https://github.com/descomplicando-terraform/aula-oidc) tutorial para avaliar como utilizar o Terraform via OIDC - as variáveis aqui expostas permitirão fazer o bootstrap.
 
 # Variáveis
-> [DOC](https://developer.hashicorp.com/terraform/language/values/variables#assign-values-to-variables) utilizada como referência - atente-se, inclusive, a precedência e nome de arquivos mencionados na docmentação.
+> [DOC](https://developer.hashicorp.com/terraform/language/values/variables#assign-values-to-variables) utilizada como referência - atente-se, inclusive, a precedência e nome de arquivos mencionados na documentação.
 
 Exemplos de uso de variáveis no Terraform:
 
@@ -110,7 +110,7 @@ Principais características:
 
 > O foco aqui é na CLI, mas saiba que existe Workspaces do HCP Terraform (antigo Terraform Cloud/Enterprise), que são ambientes isolados na plataforma SaaS da HashiCorp, com permissões, variáveis e execuções próprias - ou seja, não têm relação direta com a CLI.
 
-De todo modo, é importante considerar a seguinte ressalva mencionada na [docummentação oficial](https://developer.hashicorp.com/terraform/language/state/workspaces):
+De todo modo, é importante considerar a seguinte ressalva mencionada na [documentação oficial](https://developer.hashicorp.com/terraform/language/state/workspaces):
 
 > Workspaces are not the recommended way to manage separate environments (e.g., staging vs. production). Instead, use separate configurations or modules.
 
@@ -354,8 +354,7 @@ var.env == "" ? "dev" : var.env
 
 > Esse exemplo retorna "dev" se `var.env` for uma string vazia ou o próprio valor de `var.env` caso contrário.
 
-Para maiores informações, consulte:
-- [Conditional Expressions](https://developer.hashicorp.com/terraform/language/expressions/conditionals).
+Para maiores informações, consulte a [documentação oficial](https://developer.hashicorp.com/terraform/language/expressions/conditionals).
 
 ## O meta-argumento COUNT como condicional
 O meta-argumento `count` é frequentemente utilizado para criação condicional de recursos.
@@ -435,8 +434,6 @@ O banco de dados será criado se o ambiente for produção OU staging.
 
 > Atenção: Os operadores lógicos no Terraform não fazem short-circuit (curto-circuito). Isso significa que `var.foo` || `var.foo.bar` pode produzir um erro se `var.foo` for `null`, porque ambos os lados são avaliados.
 
-Claro. Segue a transcrição de todo o conteúdo da imagem:
-
 ## Exemplo prático completo
 Aqui podemos ver um exemplo completo de um módulo com feature flag e condição baseada em ambiente:
 
@@ -482,8 +479,7 @@ Um dynamic block é um construtor especial que age como uma expressão `for`, ma
 
 > Diferente do `for_each`, que cria múltiplas instâncias de um recurso, o dynamic block gera múltiplos blocos internos dentro de um único recurso. Isso é especialmente útil para configurações como ebs_block_device, ingress (security groups), setting (Elastic Beanstalk), entre outros.
 
-Para maiores informações, consulte:
-- [dynamic Blocks](https://developer.hashicorp.com/terraform/language/expressions/dynamic-blocks).
+Para maiores informações, consulte a [documentação oficial](https://developer.hashicorp.com/terraform/language/expressions/dynamic-blocks).
 
 ## O problema dos blocos estáticos
 Alguns recursos no Terraform permitem a definição de blocos aninhados repetíveis. Por exemplo, no recurso `aws_instance`, é possível adicionar múltiplos blocos `ebs_block_device` para anexar discos extras à instância.
@@ -517,10 +513,10 @@ Problemas dessa abordagem:
 | Componente             | Descrição                                                                                             |
 |------------------------|-------------------------------------------------------------------------------------------------------|
 | Label (`block_name`)   | Especifica qual tipo de bloco aninhado será gerado - por exemplo: "ebs_block_device"                  |
-| `for_each`             | A coleção a ser iterada (pode ser um map, set ou list)                                               |
-| `iterator` (opcional)  | Nome da variável temporária que representa o elemento atual. Se omitido, usa o label do dynamic block |
+| `for_each`             | A coleção a ser iterada (pode ser um map, set ou list)                                                |
+| `iterator` (opcional)  | Nome da variável temporária que representa o elemento atual; se omitido, usa o label do dynamic block |
 | `labels` (opcional)    | Lista de strings para especificar os labels dos blocos gerados                                        |
-| `content`              | Define o corpo de cada bloco gerado. É aqui que você usa o iterador                                   |
+| `content`              | Define o corpo de cada bloco gerado - é aqui que você usa o iterador                                  |
 
 ## O objeto iterador
 O iterador (`ebs_block_device`, no exemplo abaixo) tem dois atributos:
